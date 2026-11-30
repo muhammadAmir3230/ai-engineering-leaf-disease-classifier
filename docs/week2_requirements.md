@@ -69,4 +69,4 @@
 
 **Which Responsible AI requirement will be the most difficult to measure or enforce? Why?**
 
-**RAI4 (rejecting out-of-scope photos)** will be the hardest. A normal classifier always chooses one of its 10 classes, so if a farmer uploads a photo of ________, it will still ________. Enforcing RAI4 needs an extra check, but that check might also reject real farm photos that have ________. It is also hard to measure, because there are ________ kinds of wrong photos, so passing a 50-photo test does not prove ________.
+**RAI4 (rejecting out-of-scope photos)** will be the hardest. A normal classifier always chooses one of its 10 classes, so if a farmer uploads a photo of another plant, such as a chilli or durian leaf, it will still give it a tomato disease label, sometimes with high confidence. Enforcing RAI4 needs an extra check, but that check might also reject real farm photos that have messy backgrounds, shadows or several leaves. It is also hard to measure, because there are endless kinds of wrong photos, so passing a 50-photo test does not prove that the system will reject every wrong photo a farmer might upload.
