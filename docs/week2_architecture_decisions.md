@@ -85,16 +85,14 @@ Conclusion: the simple flow is a valid starting point but fails most requirement
 
 ---
 
-## Initial Requirements Traceability Matrix
-
-| Objective | Requirement | Evaluation Criterion | Architecture Element | Later Evidence |
+| Objective ID | Requirement Type | Evaluation Criterion | Architecture Element | Later Evidence |
 |---|---|---|---|---|
-| **O2** | FR1, NFR2 | Lab classification quality — macro-F1 ≥ 0.95, accuracy ≥ 95% | Lab images → Data Pipeline → Model Training → Model Service | Lab test report (classification report, confusion matrix) per model |
-| **O3** | NFR3, RAI2 | Field robustness — field accuracy ≥ 50%; per-class gaps reported | Field images → Data Pipeline → Evaluation Point | Field test report per model; lab-vs-field table |
-| **O1** | FR3, RAI1 | Confidence-based safety — confident accuracy ≥ 85%; confident-wrong ≤ 10% | Confidence Control | Selective-accuracy curve and chosen threshold |
-| **O1** | FR4, RAI4 | Out-of-scope rejection — ≥ 90% rejected; ≤ 10% false rejections | Image Quality & Scope Check | Out-of-scope test results (≥ 50 images) |
-| **O3** | NFR1, NFR4 | Latency p90 < 500 ms; size ≤ 20 MB | Model Service; Model Registry | Latency log on CPU runtime; exported model file sizes |
-| **O2** | NFR5, RAI3 | Reproducible data; 0 prepared images with EXIF | Data Pipeline; Image Preprocessing | Week 3 lineage manifest, checksum rerun, EXIF check |
+| **O2** | Functional (FR1) + Non-functional (NFR2) | Lab classification quality — macro-F1 ≥ 0.95, accuracy ≥ 95% | Lab images → Data Pipeline → Model Training → Model Service | Lab test report (classification report, confusion matrix) for each model |
+| **O3** | Non-functional (NFR3) + Responsible AI (RAI2) | Field robustness — field accuracy ≥ 50%; per-class gaps reported | Field images → Data Pipeline → Evaluation Point | Field test report for each model; lab-vs-field table |
+| **O1** | Functional (FR3) + Responsible AI (RAI1) | Confidence safety — confident accuracy ≥ 85%; confident-wrong ≤ 10% | Confidence Control | Selective-accuracy curve and chosen threshold |
+| **O1** | Functional (FR4) + Responsible AI (RAI4) | Out-of-scope rejection — ≥ 90% rejected; ≤ 10% wrongly rejected | Image Quality & Scope Check | Out-of-scope test results (≥ 50 photos) |
+| **O3** | Non-functional (NFR1, NFR4) | Speed p90 < 500 ms; model size ≤ 20 MB | Model Service; Model Registry | Speed log on CPU; exported model file sizes |
+| **O2** | Non-functional (NFR5) + Responsible AI (RAI3) | Reproducible data; 0 prepared images with EXIF | Data Pipeline; Image Preprocessing | Week 3 lineage manifest, checksum rerun, EXIF check |
 
 ---
 
